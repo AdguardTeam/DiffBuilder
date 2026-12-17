@@ -3,3 +3,10 @@
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - '@adguard/*'
+
+# AG-63491
+# Explicit build-script decisions for pnpm 12 (strictDepBuilds).
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+  fsevents: false

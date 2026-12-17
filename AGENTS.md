@@ -25,7 +25,7 @@ The project ships as:
 | Field                 | Value                                                     |
 | --------------------- | --------------------------------------------------------- |
 | Language / Version    | TypeScript ~5.2, targeting ESNext; Node.js >= 22.23.5     |
-| Package Manager       | pnpm 10.7.1                                               |
+| Package Manager       | pnpm >=12.26.0 <13                                        |
 | Bundler               | Rollup 4 (CJS + ESM outputs)                              |
 | Primary Dependencies  | `commander` (CLI), `crypto-js` (checksums)                |
 | Testing               | Jest 29 with SWC transform                                |
@@ -58,6 +58,7 @@ The project ships as:
 │   ├── server/                 # Express test server for updater integration tests
 │   └── stubs/                  # Reusable test data factories
 ├── package.json
+├── pnpm-workspace.yaml         # pnpm settings, overrides, and build-script allow list
 ├── tsconfig.json
 ├── tsconfig.build.json
 ├── rollup.config.ts
@@ -100,7 +101,7 @@ applicable step below:
 
 1. Run `pnpm lint` and fix all reported errors. This covers ESLint, TypeScript
    type checking, and Markdown linting in a single command.
-2. Run `pnpm test` and ensure all 97 tests pass with zero failures.
+2. Run `pnpm test` and ensure all 112 tests pass with zero failures.
 3. If you changed or added functionality, add or update the corresponding tests
    in the `tests/` directory. Every public function must have test coverage.
 4. If you added a new source file, confirm it is reachable from the existing

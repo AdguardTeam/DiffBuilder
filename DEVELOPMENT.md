@@ -25,12 +25,12 @@ project locally, and contribute code to AdGuard Diff Builder.
 
 Install the following tools before working on the project:
 
-| Tool                           | Version    | Notes                                                      |
-| ------------------------------ | ---------- | ---------------------------------------------------------- |
-| [Node.js](https://nodejs.org/) | >= 22.23.5 | The `engines` field in `package.json` enforces this        |
-| [pnpm](https://pnpm.io/)       | 10.7.1     | Install with `npm install -g pnpm@10.7.1`                  |
-| [Git](https://git-scm.com/)    | any recent | Required for cloning and version control                   |
-| Unix `diff` utility            | any        | Required at runtime by the builder (see below)             |
+| Tool                           | Version       | Notes                                               |
+| ------------------------------ | ------------- | --------------------------------------------------- |
+| [Node.js](https://nodejs.org/) | >= 22.23.5    | The `engines` field in `package.json` enforces this |
+| [pnpm](https://pnpm.io/)       | >=12.26.0 <13 | Install with `npm install -g pnpm@12.26.0`          |
+| [Git](https://git-scm.com/)    | any recent    | Required for cloning and version control            |
+| Unix `diff` utility            | any           | Required at runtime by the builder (see below)      |
 
 ### Unix `diff` utility
 
@@ -260,10 +260,10 @@ from [nodejs.org](https://nodejs.org/).
 
 ### Wrong pnpm version
 
-The project uses pnpm 10.7.1. Install the correct version:
+The project requires pnpm `>=12.26.0 <13`. Install the supported version:
 
 ```bash
-npm install -g pnpm@10.7.1
+npm install -g pnpm@12.26.0
 pnpm --version
 ```
 

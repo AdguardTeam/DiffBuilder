@@ -1,25 +1,25 @@
 # Multi-stage Dockerfile for diff-builder
-# Dependencies are cached until package.json/pnpm-lock.yaml change
+# Dependencies are cached until package.json/pnpm-lock.yaml/pnpm-workspace.yaml change
 # Each stage can be built independently via --target
 
-FROM adguard/node-ssh:22.23--0 AS base
+FROM adguard/node-ssh:22.23--1 AS base
 SHELL ["/bin/bash", "-lc"]
 
 # Install specific pnpm version for deterministic builds
-RUN npm install -g pnpm@10.7.1
+RUN npm install -g pnpm@12.26.0
 
 WORKDIR /diff-builder
 
 # pnpm store directory — set once here, no need for pnpm config set in every RUN
-ENV npm_config_store_dir=/pnpm-store
+ENV pnpm_config_store_dir=/pnpm-store
 
 # ============================================================================
 # Stage: deps
-# Cached until package.json/pnpm-lock.yaml changes
+# Cached until package.json/pnpm-lock.yaml/pnpm-workspace.yaml changes
 # ============================================================================
 FROM base AS deps
 
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 RUN --mount=type=cache,target=/pnpm-store,id=diff-builder-pnpm \
     pnpm install \
